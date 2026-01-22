@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <meta name="google-site-verification" content="5UKzNphYTwP8c9SvzPh1auZyQuoaRLzHDro0HHEz6m8" />
+    
+    <title>D&D Tech | فێرکاری تەکنەلۆژیا</title>
+    <meta name="description" content="ماڵپەڕی فەرمی D&D Tech بۆ فێرکاری تەکنەلۆژیا بە زمانی کوردی">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body { background-color: #0b0f19; color: white; font-family: 'Noto Sans Arabic', sans-serif; margin: 0; padding: 0; overflow-x: hidden; }
+        header { background-color: #10141e; display: flex; justify-content: space-between; align-items: center; padding: 10px 4%; height: 80px; position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid #2d3446; }
+        .search-bar { display: flex; background-color: #1b212e; border-radius: 30px; width: 45%; padding: 5px 15px; border: 1px solid #2d3446; }
+        .search-bar input { background: none; border: none; color: white; width: 100%; padding: 8px; outline: none; text-align: right; font-family: 'Noto Sans Arabic'; font-size: 14px; }
+        .menu-icon { cursor: pointer; z-index: 1002; padding: 5px; }
+        .menu-icon span { display: block; width: 28px; height: 3px; background-color: white; margin: 6px 0; border-radius: 2px; }
+        .side-menu { height: 100%; width: 0; position: fixed; z-index: 3000; top: 0; right: 0; background-color: #0d121f; overflow-x: hidden; transition: 0.4s; padding-top: 80px; box-shadow: -5px 0 15px rgba(0,0,0,0.5); }
+        .side-menu a { padding: 15px 30px; text-decoration: none; font-size: 18px; color: #cbd5e0; display: block; transition: 0.3s; text-align: right; border-bottom: 1px solid #1a202c; cursor: pointer; }
+        .side-menu a:hover { background-color: #1a202c; color: #4a90e2; }
+        .side-menu .closebtn { position: absolute; top: 20px; left: 25px; font-size: 36px; cursor: pointer; color: #ff4d4d; }
+        .container { padding: 30px 5%; min-height: 100vh; }
+        .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; }
+        .video-card { background-color: #161b28; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.5); transition: 0.3s; }
+        .video-card:hover { transform: translateY(-5px); }
+        .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; }
+        .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+        .video-info { padding: 15px; text-align: center; }
+        .video-info h3 { font-size: 16px; margin: 5px 0; color: #fff; }
+        .contact-box { background-color: #161b28; padding: 30px; border-radius: 15px; max-width: 450px; margin: 20px auto; border: 1px solid #4a90e2; }
+        .contact-box input, .contact-box textarea { width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px; border: 1px solid #2d3446; background: #0b0f19; color: white; font-family: 'Noto Sans Arabic'; box-sizing: border-box; outline: none; }
+        .contact-btn { background: #25d366; color: white; border: none; padding: 12px; border-radius: 8px; cursor: pointer; width: 100%; font-size: 16px; font-weight: bold; font-family: 'Noto Sans Arabic'; transition: 0.3s; }
+        .contact-btn:hover { background: #1ebe57; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="menu-icon" onclick="openMenu()"><span></span><span></span><span></span></div>
+        <div class="search-bar"><input type="text" placeholder="بگەڕێ..." id="searchInput" onkeyup="filterVideos()"></div>
+        <div class="logo"><h2 style="margin:0; color:#4a90e2; cursor:pointer;" onclick="showSection('homeSection')">D&D Tech</h2></div>
+    </header>
+
+    <div id="sideMenu" class="side-menu">
+        <span class="closebtn" onclick="closeMenu()">&times;</span>
+        <a onclick="showSection('homeSection')">🏠 سەرەتا</a>
+        <a onclick="showSection('contactSection')">📞 پەیوەندی وەتسئەپ</a>
+    </div>
+
+    <div id="homeSection" class="container">
+        <h2 style="border-right: 4px solid #4a90e2; padding-right: 15px; margin-bottom: 30px;">فێرکارییەکان</h2>
+        <div class="video-grid" id="videoGrid">
+            <div class="video-card">
+                <div class="video-wrapper"><iframe src="https://youtube.com/embed/_YSYjZFcglw"></iframe></div>
+                <div class="video-info"><h3>نووسینی ناو لەسەر شاشە</h3></div>
+            </div>
+            <div class="video-card">
+                <div class="video-wrapper"><iframe src="https://youtube.com/embed/2TDfrLD-OgE"></iframe></div>
+                <div class="video-info"><h3>دروستکردنی ئەکاونتی تێلەگرام</h3></div>
+            </div>
+            <div class="video-card">
+                <div class="video-wrapper"><iframe src="https://youtube.com/embed/G9TA9xOM7OU"></iframe></div>
+                <div class="video-info"><h3>کەمکردنەوەی گێگا بایت لە تێلەگرام</h3></div>
+            </div>
+            <div class="video-card">
+                <div class="video-wrapper"><iframe src="https://youtube.com/embed/HKniqxBSxVg"></iframe></div>
+                <div class="video-info"><h3>گۆڕینی ئایکۆنی تێلەگرام</h3></div>
+            </div>
+            <div class="video-card">
+                <div class="video-wrapper"><iframe src="https://youtube.com/embed/uDq73JgK5Bo"></iframe></div>
+                <div class="video-info"><h3>گۆڕینی ئایکۆنی مۆبایل</h3></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="contactSection" class="container" style="display: none;">
+        <div class="contact-box">
+            <h2 style="text-align: center; color: #4a90e2;">پەیوەندی</h2>
+            <input type="text" id="waName" placeholder="ناوی تۆ">
+            <textarea id="waMessage" placeholder="نامەکەت بنووسە" rows="5"></textarea>
+            <button class="contact-btn" onclick="sendToWhatsApp()">ناردن بۆ وەتسئەپ</button>
+        </div>
+    </div>
+
+    <script>
+        function openMenu() { document.getElementById("sideMenu").style.width = "260px"; }
+        function closeMenu() { document.getElementById("sideMenu").style.width = "0"; }
+        function showSection(id) {
+            document.getElementById("homeSection").style.display = "none";
+            document.getElementById("contactSection").style.display = "none";
+            document.getElementById(id).style.display = "block";
+            closeMenu();
+        }
+        function filterVideos() {
+            let input = document.getElementById('searchInput').value.toLowerCase();
+            let cards = document.getElementsByClassName('video-card');
+            for (let i = 0; i < cards.length; i++) {
+                let title = cards[i].querySelector('h3').innerText.toLowerCase();
+                cards[i].style.display = title.includes(input) ? "block" : "none";
+            }
+        }
+        function sendToWhatsApp() {
+            let name = document.getElementById('waName').value;
+            let message = document.getElementById('waMessage').value;
+            if(!name || !message) { alert("تکایە خانەکان پڕ بکەرەوە"); return; }
+            window.open("https://wa.me/9647760942012?text=" + encodeURIComponent("سڵاو من " + name + ": " + message));
+        }
+    </script>
+</body>
+<div style="text-align: center; margin-top: 20px; padding: 10px; color: #aaa; font-size: 14px;">
+    <span>ژمارەی سەردانیکەران: </span>
+    <img src="https://hitwebcounter.com/counter/counter.php?page=DandTech&style=0006&nbdigits=5&type=page&initCount=0" title="Free Counter" Alt="web counter" border="0" style="vertical-align: middle; filter: grayscale(100%);">
+</div>
